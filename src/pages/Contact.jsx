@@ -5,18 +5,28 @@ import { useSeo } from '../hooks/useSeo.js';
 import Footer from '../components/Footer.jsx';
 import Button from '../components/Button.jsx';
 import { Line, SectionLabel, SocialButtons } from '../components/Ui.jsx';
+import { validateContact as validate } from '../lib/contact-schema.js';
+
+const GENERIC_ERROR = 'Sorry, your message could not be sent. Please check your connection and try again.';
 
 /**
- * Contact form — FRONTEND ONLY (no backend yet).
- *
- * Validation runs in the browser; on a valid submit `handleSubmit` currently
- * does NOT send anything — it only shows a notice. To connect a backend later,
- * replace the body of `submitForm` with your API call (fetch/POST) and keep
- * the rest of the component as is. Field `name` attributes are stable keys.
+ * Contact form → POST /api/contact (Vercel function, see api/contact.js),
+ * which validates again on the server and stores the submission in Supabase.
+ * Returns { ok, error?, fields? }.
  */
-async function submitForm(/* data */) {
-  // TODO: integrate backend (e.g. fetch('/api/contact', { method: 'POST', body: JSON.stringify(data) }))
-  return { ok: false, notConnected: true };
+async function submitForm(data, honeypot) {
+  try {
+    const res = await fetch('/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...data, website: honeypot, pageUrl: window.location.href }),
+    });
+    const body = await res.json().catch(() => ({}));
+    if (res.ok && body.ok) return { ok: true };
+    return { ok: false, error: body.error || GENERIC_ERROR, fields: body.fields };
+  } catch {
+    return { ok: false, error: GENERIC_ERROR };
+  }
 }
 
 const FIELDS = {
@@ -25,18 +35,6 @@ const FIELDS = {
   company: { label: 'Store / company name', required: false, autoComplete: 'organization' },
   email: { label: 'Email', required: true, type: 'email', autoComplete: 'email' },
 };
-
-function validate(values) {
-  const errors = {};
-  if (!values.firstName.trim()) errors.firstName = 'Please enter your first name.';
-  if (!values.lastName.trim()) errors.lastName = 'Please enter your last name.';
-  if (!values.email.trim()) errors.email = 'Please enter your email address.';
-  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)) errors.email = 'Please enter a valid email address.';
-  if (!values.interest) errors.interest = 'Please choose an area of interest.';
-  if (!values.message.trim()) errors.message = 'Please tell me a little about your project.';
-  if (!values.consent) errors.consent = 'Please confirm you agree to the privacy policy.';
-  return errors;
-}
 
 const initial = { firstName: '', lastName: '', company: '', email: '', interest: '', message: '', consent: false };
 
@@ -76,7 +74,10 @@ export default function Contact() {
   const [values, setValues] = useState(initial);
   const [errors, setErrors] = useState({});
   const [touched, setTouched] = useState({});
-  const [status, setStatus] = useState(null);
+  const [status, setStatus] = useState(null); // null | 'sending' | 'sent' | 'error'
+  const [statusMessage, setStatusMessage] = useState('');
+  const [honeypot, setHoneypot] = useState('');
+  const sending = status === 'sending';
   useSeo('/contact');
   usePageReveal(ref);
 
@@ -93,19 +94,41 @@ export default function Contact() {
 
   const shown = (name) => (touched[name] ? errors[name] : undefined);
 
+  const focusFirstError = (found) => {
+    const firstInvalid = Object.keys(initial).find((k) => found[k]);
+    if (firstInvalid) formRef.current.querySelector(`#field-${firstInvalid}`)?.focus();
+    return Boolean(firstInvalid);
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (sending) return; // no double submissions
     const found = validate(values);
     setErrors(found);
     setTouched(Object.fromEntries(Object.keys(initial).map((k) => [k, true])));
-    const firstInvalid = Object.keys(initial).find((k) => found[k]);
-    if (firstInvalid) {
+    if (focusFirstError(found)) {
       setStatus(null);
-      formRef.current.querySelector(`#field-${firstInvalid}`)?.focus();
       return;
     }
-    const result = await submitForm(values);
-    setStatus(result.ok ? 'sent' : 'not-connected');
+
+    setStatus('sending');
+    setStatusMessage('Sending your message…');
+    const result = await submitForm(values, honeypot);
+
+    if (result.ok) {
+      setValues(initial);
+      setTouched({});
+      setErrors({});
+      setStatus('sent');
+      setStatusMessage('Thanks! Your message has been sent. I’ll get back to you soon.');
+      return;
+    }
+    if (result.fields && Object.keys(result.fields).length) {
+      setErrors(result.fields);
+      focusFirstError(result.fields);
+    }
+    setStatus('error');
+    setStatusMessage(result.error);
   };
 
   return (
@@ -224,15 +247,28 @@ export default function Contact() {
               )}
             </div>
 
+            {/* Spam trap: invisible to people and screen readers; bots that fill it are ignored server-side. */}
+            <div className="visually-hidden" aria-hidden="true">
+              <label htmlFor="field-website">Website</label>
+              <input
+                id="field-website"
+                type="text"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
+              />
+            </div>
+
             <div className="contact-form__submit" data-hero-copy="">
-              <Button type="submit" arrow>
-                Send message
+              <Button type="submit" arrow disabled={sending} aria-busy={sending || undefined}>
+                {sending ? 'Sending…' : 'Send message'}
               </Button>
             </div>
 
-            <p className="form-status" role="status">
-              {status === 'not-connected' && 'Thanks! The form is not connected yet, so this message was not sent.'}
-              {status === 'sent' && 'Thanks! Your message has been sent.'}
+            <p className={`form-status${status === 'error' ? ' is-error' : ''}`} role="status" aria-live="polite">
+              {statusMessage && status ? statusMessage : ''}
             </p>
           </form>
         </section>

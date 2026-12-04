@@ -89,9 +89,31 @@ because they must be absolute URLs.
 
 ### 5. Contact form
 
-UI + validation only. To connect a backend, replace the body of `submitForm()` at the
-top of `src/pages/Contact.jsx` (e.g. a `fetch` POST). Field names: `firstName, lastName,
-company, email, interest, message, consent`. Area-of-interest options are in `src/config/content.js`.
+Submissions are saved to **Supabase** (free plan) by the Vercel function `api/contact.js`.
+The browser only ever talks to `/api/contact`; database keys live in Vercel env vars.
+
+**One-time setup**
+1. Create a free project at supabase.com.
+2. Supabase → **SQL Editor** → New query → paste `supabase/contact_submissions.sql` → **Run**.
+3. Supabase → Project Settings → **Data API**: copy the Project URL.
+   Project Settings → **API Keys**: copy the **secret** key (`sb_secret_…`, or the legacy `service_role` key).
+4. Vercel → Project → Settings → **Environment Variables** (Production + Preview):
+   `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` (optional email: `RESEND_API_KEY`,
+   `CONTACT_NOTIFY_EMAIL`, `CONTACT_FROM_EMAIL`). Then **redeploy**.
+5. Local dev: copy `.env.example` → `.env`, fill in the same values, `npm run dev`
+   (the dev server runs `/api/contact` too).
+
+**Viewing submissions:** Supabase → **Table Editor** → `contact_submissions` (newest first:
+sort by `created_at`). Use the `status` column (`new` / `read` / `replied` / `archived`) to track replies.
+
+**Email notifications (optional, free):** create a resend.com account (free plan), make an API
+key, set `RESEND_API_KEY` + `CONTACT_NOTIFY_EMAIL`. Without a verified domain Resend only delivers
+to your own account email; verify your domain in Resend and set `CONTACT_FROM_EMAIL` to send from it.
+Reply-To is set to the visitor, so you can reply directly.
+
+Protection built in: server-side validation (shared rules in `src/lib/contact-schema.js`), a hidden
+honeypot field for bots, max 5 messages per visitor per 10 minutes, same-site requests only, and
+Row Level Security (the table is not readable or writable through Supabase's public API).
 
 ### 6. Page copy
 
