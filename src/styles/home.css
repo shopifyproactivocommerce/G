@@ -250,10 +250,8 @@
 .story-chapter__slot img {
   display: none;
 }
-@media (min-width: 801px) {
-  .motion .story-chapter__text {
-    opacity: 0; /* revealed by the scroll story */
-  }
+.motion .story-chapter__text {
+  opacity: 0; /* revealed by the scroll story (desktop + mobile) */
 }
 .story-chapter__text {
   pointer-events: auto;

@@ -382,8 +382,57 @@
   }
 }
 
-/* ═════════════════ Story: stacked layout (mobile + reduced motion) ═════════════════ */
-@media (max-width: 800px), (prefers-reduced-motion: reduce) {
+/* ═════════════════ Story: mobile scroll story (as on the reference) ═════════════════
+   Same sticky stage + controller as desktop; chapters stack vertically:
+   text near the top, the 3D G centred below it (last chapter: G above text). */
+@media (max-width: 800px) and (prefers-reduced-motion: no-preference) {
+  .story {
+    --slot: clamp(140px, 42vw, 200px);
+  }
+  .story-chapter,
+  .story-chapter--g-left,
+  .story-chapter--g-right,
+  .story-chapter--stack-below {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: clamp(24px, 5svh, 48px);
+    padding: calc(var(--header-h) + clamp(16px, 5svh, 56px)) 20px 32px;
+    text-align: center;
+  }
+  .story-chapter--g-left .story-chapter__text,
+  .story-chapter--g-right .story-chapter__text,
+  .story-chapter--stack-below .story-chapter__text {
+    order: -1; /* text first, G below */
+  }
+  .story-chapter--stack-above {
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(24px, 4svh, 40px);
+    padding: var(--header-h) 20px 32px;
+    text-align: center;
+  }
+  .story-chapter--stack-above {
+    --slot: clamp(140px, 42vw, 200px);
+  }
+  .story-chapter--stack-below .story-chapter__slot {
+    width: var(--slot);
+  }
+  .story-chapter__text,
+  .story-chapter--stack-below .story-chapter__text,
+  .story-chapter--stack-above .story-chapter__text {
+    width: 100%;
+    max-width: 520px;
+    align-items: center;
+    gap: 16px;
+  }
+  /* Touch: no drag-to-rotate on the G, so it never captures the scroll gesture. */
+  .gmark__orbit {
+    pointer-events: none;
+  }
+}
+
+/* ═════════════════ Story: static stacked layout (reduced motion only) ═════════════════ */
+@media (prefers-reduced-motion: reduce) {
   .story {
     height: auto;
   }

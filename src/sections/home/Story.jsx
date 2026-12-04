@@ -77,7 +77,9 @@ export default function Story() {
       };
     });
 
-    mm.add('(min-width: 801px) and (prefers-reduced-motion: no-preference)', () => {
+    // Scroll story: desktop AND mobile (as on the reference). Only the layout
+    // differs on mobile (CSS); reduced motion gets the static stacked version.
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
       let scene = null;
       let disposed = false;
       let loading = false;
@@ -87,7 +89,8 @@ export default function Story() {
         section,
         stage: q('.story__stage'),
         heroCopy: q('.hero__content'),
-        heroBelow: [q('.logo-strip')],
+        // .hero__rail is the mobile-only social row (display: none on desktop).
+        heroBelow: [q('.logo-strip'), q('.hero__rail')],
         heroBg: q('.story__hero-bg'),
         heroFx: q('.hero__fx'),
         onHeroFx: (on) => {
@@ -142,24 +145,6 @@ export default function Story() {
       };
     });
 
-    // Mobile: hero copy drifts up and fades as it scrolls away; the static G
-    // renders float gently.
-    mm.add('(max-width: 800px) and (prefers-reduced-motion: no-preference)', () => {
-      gsap.to([q('.hero__content'), q('.hero__rail'), q('.logo-strip')], {
-        y: (i) => (i === 0 ? -100 : 16),
-        opacity: 0,
-        ease: 'none',
-        scrollTrigger: { trigger: q('.hero'), start: 'top top', end: 'bottom top', scrub: true },
-      });
-      section.querySelectorAll('.story-chapter__slot img').forEach((img) => {
-        gsap.fromTo(
-          img,
-          { y: 36, rotate: -5 },
-          { y: -36, rotate: 5, ease: 'none', scrollTrigger: { trigger: img, start: 'top bottom', end: 'bottom top', scrub: 1.2 } },
-        );
-      });
-    });
-
     return () => mm.revert();
   }, []);
 
@@ -189,7 +174,7 @@ export default function Story() {
               <div className="story-chapter__slot" aria-hidden="true">
                 <img src={POSTER_MOBILE} alt="" width="240" height="240" loading="lazy" decoding="async" />
               </div>
-              <div className="story-chapter__text" data-reveal="mobile">
+              <div className="story-chapter__text">
                 <h2 className="story-chapter__title">
                   <span className="story-chapter__line">
                     <Runs runs={ch.title} />
