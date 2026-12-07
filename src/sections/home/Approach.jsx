@@ -1,30 +1,18 @@
 import { useRef, useState } from 'react';
 import { services } from '../../config/content.js';
-import { links } from '../../config/site.js';
 import { gsap } from '../../lib/gsap.js';
 import { useGsap } from '../../hooks/useGsap.js';
 import Button from '../../components/Button.jsx';
-import { ArrowUpRight } from '../../components/Icons.jsx';
-import { RevealImage } from '../../components/Picture.jsx';
+import ExpertiseShowcase from '../../components/ExpertiseShowcase.jsx';
 import { TransitionLink } from '../../components/PageTransition.jsx';
-import { Runs, SectionLabel, Tag } from '../../components/Ui.jsx';
-
-const isRealLink = (href) => Boolean(href) && href !== '#';
-
-/** Project card: a real link once a URL is configured, otherwise a plain block. */
-function CardWrapper({ href, children }) {
-  if (!isRealLink(href)) return <div className="project-card">{children}</div>;
-  return (
-    <a className="project-card" href={href} {...(/^https?:\/\//.test(href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
-      {children}
-    </a>
-  );
-}
+import { Runs, SectionLabel } from '../../components/Ui.jsx';
 
 /** Figma "08 · My Approach". */
 export default function Approach() {
   const ref = useRef(null);
   const [active, setActive] = useState(0);
+  // Touch screens have no hover: the first tap selects a tab, a second tap opens the service.
+  const touch = useRef(false);
 
   // Background glow parallax (reference: y -55 → 55, scrub 1.2, desktop only).
   useGsap(
@@ -53,27 +41,7 @@ export default function Approach() {
             <span>What I do.</span>
             <em className="serif">How I work.</em>
           </h2>
-          <CardWrapper href={links.willowBoutique}>
-            <RevealImage
-              className="project-card__media"
-              name="willow-boutique"
-              widths={[560, 1120]}
-              sizes="(max-width: 800px) calc(100vw - 32px), 560px"
-              alt="Willow Boutique model wearing a cowboy hat and a 'Darlin' graphic tee"
-              width="560"
-              height="315"
-              hover={{ zoom: 1 }}
-              cursor={isRealLink(links.willowBoutique)}
-            >
-              <span className="project-card__tags">
-                <Tag>Shopify Plus</Tag>
-              </span>
-            </RevealImage>
-            <p className="project-card__caption" data-reveal="">
-              <span>Willow Boutique</span>
-              <ArrowUpRight size={15} />
-            </p>
-          </CardWrapper>
+          <ExpertiseShowcase active={active} />
         </div>
 
         <div className="approach__right">
@@ -81,14 +49,24 @@ export default function Approach() {
             Every project starts with an audit, not assumptions. I map what’s costing you traffic and sales, fix the
             foundations first, then build for growth.
           </p>
-          <ul className="service-list" onMouseLeave={() => setActive(0)}>
+          <ul className="service-list">
             {services.map((s, i) => (
               <li key={s.id} data-reveal="">
                 <TransitionLink
                   to={`/services#${s.id}`}
                   className={`service-list__item${active === i ? ' is-active' : ''}`}
-                  onMouseEnter={() => setActive(i)}
-                  onFocus={() => setActive(i)}
+                  aria-current={active === i ? 'true' : undefined}
+                  onPointerDown={(e) => (touch.current = e.pointerType !== 'mouse')}
+                  onKeyDown={() => (touch.current = false)}
+                  onMouseEnter={() => !touch.current && setActive(i)}
+                  onFocus={() => !touch.current && setActive(i)}
+                  onClick={(e) => {
+                    // Touch: first tap shows this tab's image, a second tap opens the service.
+                    if (touch.current && active !== i) {
+                      e.preventDefault();
+                      setActive(i);
+                    }
+                  }}
                 >
                   <span className="service-list__index">{s.index}</span>
                   <span className="service-list__name">

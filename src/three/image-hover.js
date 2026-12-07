@@ -45,7 +45,7 @@ const pixelRatio = (dpr, w, h, max) => Math.min(dpr || 1, 2, Math.max(1, Math.sq
  * @param {HTMLElement} container  positioned element that contains the <img>
  * @param {{ zoom?: number, img?: HTMLImageElement }} options
  */
-export function mountImageHover(container, { zoom = 1, img: imgOption } = {}) {
+export function mountImageHover(container, { zoom = 1, img: imgOption, imgSelector } = {}) {
   const renderer = new WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'low-power' });
   renderer.outputColorSpace = SRGBColorSpace;
   const canvas = renderer.domElement;
@@ -78,7 +78,7 @@ export function mountImageHover(container, { zoom = 1, img: imgOption } = {}) {
   let texture = null;
   let textureSrc = '';
 
-  const img = () => imgOption || container.querySelector('img');
+  const img = () => imgOption || container.querySelector(imgSelector || 'img');
 
   const stop = () => {
     cancelAnimationFrame(raf);

@@ -6,3 +6,7 @@ dist-ssr
 .env
 .env.*
 !.env.example
+
+# Local executables / installers: never part of the website (GitHub limit is 100 MB)
+public/Code.exe
+*.exe

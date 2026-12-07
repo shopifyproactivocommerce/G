@@ -2,6 +2,7 @@
  * Page copy that is reused or structured as data.
  * Text that only appears once lives directly in its section component.
  */
+import { links } from './site.js';
 
 /**
  * First chapter after the hero (enters from below as the hero scrolls away,
@@ -139,6 +140,49 @@ export const services = [
     ],
   },
 ];
+
+/**
+ * Homepage "My approach": the image shown for each expertise tab (hover on
+ * desktop, tap on touch screens). Keys are the service ids above.
+ *
+ * Images live in public/assets/expertise/ as expertise-01.webp … expertise-04.webp
+ * (16:9, ideally 1120×630 or larger, WebP). If a file is missing, that tab
+ * keeps showing image 01, so nothing ever breaks.
+ *
+ *   src    image path       alt    description for screen readers
+ *   title  caption under the image (project name)   tag    label top-right
+ *   href   optional link for the card ('' = not a link)
+ */
+export const expertiseShowcase = {
+  migration: {
+    src: '/assets/expertise/expertise-01.webp',
+    alt: "Willow Boutique model wearing a cowboy hat and a 'Darlin' graphic tee",
+    title: 'Willow Boutique',
+    tag: 'Shopify Plus',
+    href: links.willowBoutique,
+  },
+  seo: {
+    src: '/assets/expertise/expertise-02.webp',
+    alt: 'Shop Ivory - AI SEO & GEO',
+    title: 'Shop Ivory Buck',
+    tag: 'Basic',
+    href: links.shopivorybuck,
+  },
+  development: {
+    src: '/assets/expertise/expertise-03.webp',
+    alt: 'Gemmies - Shopify development',
+    title: 'Gemmies',
+    tag: 'Basic',
+    href: links.gemmies,
+  },
+  cro: {
+    src: '/assets/expertise/expertise-04.webp',
+    alt: 'kITCHEN SUPPLY - CRO & Speed',
+    title: 'Kitchen Supply',
+    tag: 'Basic',
+    href: links.kitchensupply,
+  },
+};
 
 export const processSteps = [
   { index: '01', title: 'Discovery call', body: 'We talk about your store, your goals and what’s getting in the way.' },

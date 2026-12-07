@@ -36,9 +36,9 @@ export default function Recognition() {
               </a>
             </li>
             <li>
-              <span className="icon-button icon-button--sm" role="img" aria-label="Shopify">
+              <a className="icon-button icon-button--sm" href={links.shopify} aria-label="Shopify partner" {...ext(links.shopify)}>
                 <ShopifyMark size={20} />
-              </span>
+              </a>
             </li>
           </ul>
         </div>

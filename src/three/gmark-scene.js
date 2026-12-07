@@ -64,11 +64,13 @@ function createGeometry() {
   });
   shape.closePath();
 
+  // Thickness: total depth = depth + 2 × bevelThickness = 0.96 on a 2-unit-wide
+  // model → depth/width 0.48, the same proportion as the reference's 3D mark.
   const geometry = new ExtrudeGeometry(shape, {
-    depth: 0.26,
+    depth: 0.88,
     curveSegments: 1,
     bevelEnabled: true,
-    bevelThickness: 0.035,
+    bevelThickness: 0.04,
     bevelSize: 0.022,
     bevelSegments: 3,
   });

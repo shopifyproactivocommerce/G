@@ -7,7 +7,7 @@ const QUERY = '(min-width: 801px) and (hover: hover) and (pointer: fine) and (pr
  * `ref.current`. The WebGL module is only downloaded on the first hover, and
  * only on desktop with a mouse — touch devices never get a hover state.
  */
-export function useImageHover(ref, { zoom = 1, deps = [] } = {}) {
+export function useImageHover(ref, { zoom = 1, imgSelector, deps = [] } = {}) {
   useEffect(() => {
     const el = ref.current;
     if (!el) return undefined;
@@ -21,7 +21,7 @@ export function useImageHover(ref, { zoom = 1, deps = [] } = {}) {
       loading = true;
       try {
         const { mountImageHover } = await import('../three/image-hover.js');
-        if (!disposed && mq.matches) unmount = mountImageHover(el, { zoom });
+        if (!disposed && mq.matches) unmount = mountImageHover(el, { zoom, imgSelector });
       } catch {
         /* WebGL unavailable → plain image */
       } finally {

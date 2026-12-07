@@ -2,6 +2,7 @@ import { legalLinks, site, socials } from '../config/site.js';
 import { ArrowCta, ArrowUpRight } from './Icons.jsx';
 import { TransitionLink } from './PageTransition.jsx';
 import RollText from './RollText.jsx';
+import { CookieSettingsButton } from './CookieNotice.jsx';
 
 const isExternal = (href) => /^https?:\/\//.test(href);
 
@@ -49,9 +50,13 @@ export default function Footer({
         <ul className="footer-bar__legal" aria-label="Legal">
           {legalLinks.map((l) => (
             <li key={l.label}>
-              <a href={l.href}>
-                <RollText>{l.label}</RollText>
-              </a>
+              {l.cookies ? (
+                <CookieSettingsButton>{l.label}</CookieSettingsButton>
+              ) : (
+                <TransitionLink to={l.to}>
+                  <RollText>{l.label}</RollText>
+                </TransitionLink>
+              )}
             </li>
           ))}
         </ul>

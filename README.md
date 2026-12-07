@@ -128,6 +128,24 @@ Edit `title`, `titleLine2` (runs with `serif: true` render in Cormorant italic),
 **Willow Boutique card link:** `links.willowBoutique` in `src/config/site.js`. While it is
 `'#'` the card is not a link; once set, it becomes a link and shows the "View" cursor badge.
 
+### Legal page (`/legal`)
+
+Text: `src/config/legal.js` (from the legal PDF, word for word). The PDF's placeholders are filled
+from `LEGAL_DETAILS` at the top of that file: last-updated date, hosting provider, form provider, and
+the website URL (taken from `site.url` once set). Tabs: `/legal#accessibility`, `#privacy`, `#terms`.
+
+### Cookie consent
+
+`src/components/CookieNotice.jsx` + `src/lib/consent.js`. The choice is stored in one essential cookie,
+`gs-cookie-consent` (180 days, or the browser session). Analytics: set `analytics.ga4Id` in
+`src/config/site.js`; Google Analytics 4 then loads only for visitors who accept. Footer "Cookies" reopens it.
+
+### Expertise images (homepage "My approach")
+
+`public/assets/expertise/expertise-01.webp` … `expertise-04.webp` (16:9, 1120×630 or larger, WebP).
+Mapping tab → image, caption, tag and link: `expertiseShowcase` in `src/config/content.js`.
+A missing image falls back to image 01.
+
 ### 7. Animation notes
 
 - Hero → story timing (hero exit, background darkening, G growth, chapter windows) lives in

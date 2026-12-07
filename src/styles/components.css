@@ -174,6 +174,7 @@
   grid-template-columns: var(--margin) repeat(12, minmax(0, 1fr)) var(--margin);
   pointer-events: none;
   z-index: 0;
+  display: none;
 }
 .grid-lines span {
   border-left: 1px solid var(--line);
@@ -330,8 +331,8 @@
   color: #fff;
 }
 .site-logo .logo {
-  width: 27px;
-  height: 41px;
+  width: 38px;
+  height: 38px;
 }
 .main-nav__list {
   display: flex;
@@ -588,4 +589,258 @@
 .video-card__play:focus-visible .video-card__soon {
   opacity: 1;
   transform: none;
+}
+
+/* ───────────────── Ghost button (outlined) ───────────────── */
+.button--ghost {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+.button--ghost:hover {
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* ───────────────── Cookie notice (reference: aerukart.com) ───────────────── */
+.cookie-notice {
+  position: fixed;
+  z-index: 70;
+  right: var(--margin);
+  bottom: max(var(--margin), env(safe-area-inset-bottom));
+  width: calc(5 * var(--track));
+  max-height: calc(100dvh - 2 * var(--margin));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 24px;
+  background: #000;
+  border: 1px solid var(--border);
+  color: var(--white);
+  color-scheme: dark;
+}
+.cookie-notice__heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.cookie-notice__heading h2 {
+  font-size: clamp(28px, 2.3vw, 36px);
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+.cookie-notice__heading h2 em {
+  font-size: 1.25em;
+  line-height: 0.9;
+}
+.cookie-notice__heading h2:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 4px;
+}
+.cookie-notice__close {
+  flex: 0 0 40px;
+  display: grid;
+  place-items: center;
+  height: 40px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--white);
+  transition: color 0.2s;
+}
+.cookie-notice__close:hover {
+  color: var(--cyan);
+}
+.cookie-notice p,
+.cookie-notice dd {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.cookie-notice__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 24px;
+}
+.cookie-notice__actions .button {
+  width: 100%;
+  padding-inline: 12px;
+}
+.cookie-notice__customise {
+  grid-column: 1 / -1;
+}
+.cookie-notice__categories {
+  margin: 24px 0;
+}
+.cookie-notice__categories > div {
+  padding-block: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.094);
+}
+.cookie-notice__categories > div:last-child {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.094);
+}
+.cookie-notice__categories dt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.cookie-notice__categories dt span {
+  color: var(--cyan);
+  font-size: 11px;
+}
+.cookie-notice__categories dd {
+  margin: 8px 0 0;
+  font-size: 12px;
+}
+.cookie-notice__categories label {
+  cursor: pointer;
+}
+.cookie-notice__toggle {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--cyan);
+  cursor: pointer;
+}
+.cookie-notice__retention {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.cookie-notice__retention legend {
+  margin-bottom: 8px;
+  padding: 0;
+  font-size: 14px;
+}
+.cookie-notice__retention p {
+  font-size: 12px;
+}
+.cookie-notice__options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 16px;
+}
+.cookie-notice__options label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  font-size: 12px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+.cookie-notice__options label:has(:checked) {
+  border-color: var(--cyan);
+  background: rgba(255, 255, 255, 0.03);
+}
+.cookie-notice__options input {
+  margin: 0;
+  accent-color: var(--cyan);
+}
+.cookie-notice__options input:focus-visible,
+.cookie-notice__toggle:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 4px;
+}
+.cookie-notice__reset {
+  display: block;
+  margin-top: 20px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.cookie-notice__reset:hover,
+.cookie-notice__policy a:hover {
+  color: var(--cyan);
+}
+.cookie-notice__status:not(:empty) {
+  margin-top: 16px;
+  font-size: 12px;
+  color: var(--white);
+}
+.cookie-notice__policy {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.094);
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.cookie-notice__policy a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: color 0.2s;
+}
+@media (min-width: 801px) and (max-width: 1100px) {
+  .cookie-notice {
+    width: calc(6 * var(--track));
+  }
+}
+@media (max-width: 800px) {
+  .cookie-notice {
+    width: calc(100% - 2 * var(--margin));
+    padding: 20px;
+  }
+}
+
+/* Footer "Cookies" button: looks exactly like the footer links. */
+.cookie-settings-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  font: inherit;
+  color: inherit;
+}
+
+/* ───────────────── Expertise preview: image per tab + tile switch ───────────────── */
+.expertise-frame {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.expertise-frame.is-active {
+  opacity: 1;
+  z-index: 1;
+}
+.expertise-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.expertise-tiles {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.expertise-tiles > span {
+  position: absolute;
+  width: calc(100% / 6);
+  height: 25%;
+  overflow: hidden;
+  opacity: 0;
+}
+.expertise-tiles img {
+  position: absolute;
+  width: 600%;
+  height: 400%;
+  max-width: none;
+  object-fit: cover;
+}
+.expertise-preview .image-hover-canvas {
+  z-index: 2;
 }

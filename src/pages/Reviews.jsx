@@ -76,16 +76,13 @@ export default function Reviews() {
         <section className="written-reviews" aria-label="Written reviews">
           <GridLines />
           <div className="written-reviews__bar" data-reveal="">
+            <p className="body-l">Prefer reading? Written reviews live on Clutch and GoodFirms.</p>
             <a className="icon-button" href={links.clutch} aria-label="Clutch" {...ext(links.clutch)}>
               <SocialIcon id="clutch" />
             </a>
             <a className="icon-button" href={links.goodfirms} aria-label="GoodFirms" {...ext(links.goodfirms)}>
               <SocialIcon id="goodfirms" />
             </a>
-            <p className="body-l">Prefer reading? Written reviews live on Clutch and GoodFirms.</p>
-            <Button href={links.clutchReviews} variant="secondary" className="written-reviews__cta">
-              Read reviews on Clutch
-            </Button>
           </div>
         </section>
       </main>

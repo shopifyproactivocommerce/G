@@ -1,20 +1,17 @@
 /** G glyph logo (from the Figma "G Mark/Logo" export). */
 export default function Logo({ className = '', title }) {
   return (
-    <svg
-      className={`logo ${className}`}
-      viewBox="0 0 27 41"
-      width="27"
-      height="41"
+
+    <svg xmlns="http://www.w3.org/2000/svg" className={`logo ${className}`} 
+      width="40" height="40"
+      viewBox="0 0 40 40" 
+      fill="none"
       role={title ? 'img' : undefined}
       aria-label={title}
       aria-hidden={title ? undefined : true}
       focusable="false"
-    >
-      <path
-        fill="currentColor"
-        d="M17.7424 34.9968H8.3728L5.096 31.6688V23.784H12.1616V19.688H1V33.768L6.3248 39.4H19.7392L25.064 33.768V6.632L19.7392 1H6.3248L1 6.632V13.0832H5.096V8.7312L8.3216 5.4032H17.6912L20.3536 8.1168V32.2832L17.7424 34.9968Z"
-      />
+      >
+      <path d="M8.8 1.6H38.4L32 9.6H12V30.4H28V24.8H20.8L25.6 18.4H36.8V38.4H3.2V7.2L8.8 1.6Z" fill="currentColor"/>
     </svg>
   );
 }

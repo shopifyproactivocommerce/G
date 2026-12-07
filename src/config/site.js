@@ -29,6 +29,7 @@ export const links = {
   linkedin: 'https://www.linkedin.com/in/gaurav-proactivocommerce',
   clutch: 'https://clutch.co/profile/proactivo-commerce',
   goodfirms: 'https://www.goodfirms.co/company/proactivo-commerce',
+  shopify:'https://www.shopify.com/partners/directory/partner/proactivocommerce',
   instagram: 'https://www.instagram.com/proactivocommerce',
   /** "Proactivo Commerce" item in the main navigation. */
   proactivo: 'https://proactivocommerce.com/',
@@ -39,6 +40,10 @@ export const links = {
   /** Willow Boutique project card (homepage "My approach"). Once set, the card
    *  becomes a link and shows the "View" cursor on hover. */
   willowBoutique: 'https://willowboutique.com/',
+  shopivorybuck:'https://shopivorybuck.com/',
+  gemmies:'https://shopgemmies.com/',
+  kitchensupply:'https://kitchensupply.com/',
+
 };
 
 /** Social icons (hero rail, contact page) and footer links, in display order. */
@@ -50,12 +55,22 @@ export const socials = [
 ];
 
 /** Footer legal links — separate pages not built yet. */
+/** Footer legal links. `to` = page on this site; `cookies: true` opens the cookie preferences panel. */
 export const legalLinks = [
-  { label: 'Accessibility Statement', href: '#' },
-  { label: 'Privacy Policy', href: '#' },
-  { label: 'Terms & Conditions', href: '#' },
-  { label: 'Cookies', href: '#' },
+  { label: 'Accessibility Statement', to: '/legal#accessibility' },
+  { label: 'Privacy Policy', to: '/legal#privacy' },
+  { label: 'Terms & Conditions', to: '/legal#terms' },
+  { label: 'Cookies', cookies: true },
 ];
+
+/**
+ * Optional analytics. Leave ga4Id empty to use no analytics at all (default).
+ * When set (e.g. 'G-XXXXXXXXXX'), Google Analytics 4 loads ONLY for visitors
+ * who accept analytics in the cookie notice (src/components/CookieNotice.jsx).
+ */
+export const analytics = {
+  ga4Id: '',
+};
 
 /** Main navigation (header pill + mobile menu). `to` = internal route, `href` = external. */
 export const navigation = [
@@ -85,5 +100,10 @@ export const pages = {
     title: 'Contact | Gaurav Shukla',
     description:
       'Tell me about your store, what you need and your timeline. Let’s grow your store together.',
+  },
+  '/legal': {
+    title: 'Legal: Accessibility, Privacy & Terms | Gaurav Shukla',
+    description:
+      'Accessibility statement, privacy policy and terms & conditions for the portfolio website of Gaurav Shukla, Shopify expert and founder of Proactivo Commerce.',
   },
 };

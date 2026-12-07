@@ -266,7 +266,7 @@
   padding: 0 20px;
   font-size: 15px;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 0px;
   background: rgba(255, 255, 255, 0.02);
   color: var(--white);
   transition: border-color 0.3s, background 0.3s;
@@ -452,4 +452,158 @@
 }
 .not-found .page-intro__title {
   font-size: clamp(54px, 7.22vw, 104px);
+}
+
+/* ═════════════════ LEGAL PAGE (reference: aerukart.com/legal) ═════════════════ */
+.legal-page {
+  position: relative;
+  padding: calc(var(--header-h) + clamp(56px, 6.7vw, 96px)) var(--section-x) clamp(96px, 9.7vw, 140px);
+  background: radial-gradient(ellipse 90% 55% at 15% 0%, rgba(12, 71, 127, 0.42) 0%, rgba(6, 36, 64, 0.18) 45%, rgba(0, 0, 0, 0) 75%), #000;
+  overflow: hidden;
+}
+.legal-page > :not(.grid-lines) {
+  position: relative;
+}
+.legal-title {
+  display: flex;
+  flex-direction: column;
+  margin: 32px 0;
+  font-size: clamp(40px, 3.9vw, 56px);
+  line-height: 1.14;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+.legal-title .serif {
+  font-size: 1.36em;
+  line-height: 0.95;
+  letter-spacing: -0.5px;
+}
+.legal-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: clamp(56px, 6.7vw, 96px);
+}
+.legal-navigation button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.02);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+  text-transform: uppercase;
+  text-align: center;
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s;
+}
+.legal-navigation button:hover {
+  border-color: var(--cyan);
+  color: var(--white);
+}
+.legal-navigation button[aria-selected='true'] {
+  border-color: var(--white);
+  background: var(--white);
+  color: var(--bg);
+}
+.legal-group:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 7px;
+}
+.legal-group[hidden] {
+  display: none;
+}
+.legal-section {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 7fr);
+  padding-block: 32px;
+  border-top: 1px solid var(--line);
+}
+.legal-section > :first-child {
+  padding-right: 24px;
+}
+.legal-section > div {
+  max-width: 780px;
+}
+.legal-section h2 {
+  margin-bottom: 20px;
+  font-size: 24px;
+  line-height: 1.3;
+  font-weight: 500;
+}
+.legal-updated {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding-top: 6px;
+}
+.legal-section p,
+.legal-section li {
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+.legal-section p {
+  margin-bottom: 16px;
+}
+.legal-section p:last-child {
+  margin-bottom: 0;
+}
+.legal-section ul {
+  list-style: disc;
+  margin: 0 0 16px;
+  padding-left: 1.2em;
+}
+.legal-section ul:last-child {
+  margin-bottom: 0;
+}
+.legal-section li + li {
+  margin-top: 6px;
+}
+.legal-section li::marker {
+  color: var(--cyan);
+}
+.legal-section strong {
+  color: var(--white);
+  font-weight: 500;
+}
+.legal-section a {
+  color: var(--white);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+  transition: color 0.2s;
+}
+.legal-section a:hover {
+  color: var(--cyan);
+}
+@media (max-width: 800px) {
+  .legal-section {
+    display: block;
+    padding-block: 24px;
+  }
+  .legal-section > :first-child {
+    padding-right: 0;
+  }
+  .legal-section h2 {
+    font-size: 22px;
+  }
+  .legal-updated {
+    margin-bottom: 16px;
+  }
+  .legal-section p,
+  .legal-section li {
+    font-size: 16px;
+  }
+  .legal-navigation button {
+    flex: 1 1 auto;
+    font-size: 11px;
+    padding: 4px 10px;
+  }
 }

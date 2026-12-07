@@ -9,6 +9,8 @@ import Services from './pages/Services.jsx';
 import Contact from './pages/Contact.jsx';
 import Reviews from './pages/Reviews.jsx';
 import NotFound from './pages/NotFound.jsx';
+import Legal from './pages/Legal.jsx';
+import { CookieNoticeProvider } from './components/CookieNotice.jsx';
 
 export default function App() {
   useEffect(() => {
@@ -18,15 +20,18 @@ export default function App() {
 
   return (
     <TransitionProvider>
-      <Header />
-      <SocialRail />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/services" element={<Services />} />
-        <Route path="/reviews" element={<Reviews />} />
-        <Route path="/contact" element={<Contact />} />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
+      <CookieNoticeProvider>
+        <Header />
+        <SocialRail />
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/services" element={<Services />} />
+          <Route path="/reviews" element={<Reviews />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/legal" element={<Legal />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </CookieNoticeProvider>
     </TransitionProvider>
   );
 }
