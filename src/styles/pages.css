@@ -303,26 +303,133 @@
   line-height: 18px;
   color: #ff9d9d;
 }
-.select-wrap {
+/* Area of interest dropdown (src/components/SelectField.jsx): same box as the other fields. */
+.select-field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.select-field label {
+  cursor: default;
+}
+.select-field__control {
   position: relative;
 }
-.select-wrap select {
-  padding-right: 48px;
+.select-field__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  height: 56px;
+  padding: 0 20px;
+  font-size: 15px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--white);
   cursor: pointer;
+  user-select: none;
+  transition: border-color 0.3s, background 0.3s, box-shadow 0.3s;
 }
-.select-wrap select:invalid {
+.select-field__trigger:hover {
+  border-color: rgba(255, 255, 255, 0.35);
+}
+.select-field__trigger:focus-visible,
+.select-field.is-open .select-field__trigger {
+  outline: none;
+  border-color: var(--cyan);
+  background: rgba(23, 193, 254, 0.04);
+}
+.select-field__trigger:focus-visible {
+  box-shadow: 0 0 0 3px rgba(23, 193, 254, 0.25);
+}
+.field.has-error .select-field__trigger {
+  border-color: #ff8a8a;
+}
+.select-field__value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.select-field.is-empty .select-field__value {
   color: var(--muted);
 }
-.select-wrap option {
+.select-field__chevron {
+  flex: none;
+  color: var(--muted);
+  transition: transform 0.35s var(--ease-out), color 0.3s;
+}
+.select-field__trigger:hover .select-field__chevron,
+.select-field__trigger:focus-visible .select-field__chevron,
+.select-field.is-open .select-field__chevron {
+  color: var(--cyan);
+}
+.select-field.is-open .select-field__chevron {
+  transform: rotate(180deg);
+}
+/* Sits above the fields below it while open. */
+.field--select {
+  position: relative;
+  z-index: 3;
+}
+.select-field__list {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  max-height: min(320px, 50vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: 0;
+  padding: 6px 0;
+  list-style: none;
   background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity 0.25s var(--ease-out), transform 0.25s var(--ease-out), visibility 0s linear 0.25s;
+}
+.select-field.is-open .select-field__list {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.25s var(--ease-out), transform 0.25s var(--ease-out), visibility 0s;
+}
+.select-field__option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 48px;
+  padding: 12px 20px;
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.select-field__option.is-active {
+  background: rgba(23, 193, 254, 0.08);
   color: var(--white);
 }
-.select-wrap__chevron {
-  position: absolute;
-  right: 20px;
-  top: 50%;
-  translate: 0 -62%;
-  pointer-events: none;
+.select-field__option[aria-selected='true'] {
+  color: var(--cyan);
+}
+.select-field__check {
+  flex: none;
+  opacity: 0;
+}
+.select-field__option[aria-selected='true'] .select-field__check {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .select-field__list,
+  .select-field.is-open .select-field__list,
+  .select-field__chevron {
+    transition: none;
+  }
 }
 .consent {
   display: grid;

@@ -21,7 +21,7 @@ export const site = {
     'Gaurav Shukla, Founder & CEO of Proactivo Commerce. Shopify expert and SEO specialist who has built and scaled 3,500+ Shopify stores: migrations, builds, AI SEO & GEO, CRO and speed.',
   ogImage: '/og-image.png',
   locale: 'en_US',
-  copyright: `© ${2026} Gaurav Shukla | Proactivo Commerce`,
+  copyright: `© ${2027} Gaurav Shukla | Proactivo Commerce`,
 };
 
 /** External links. '#' = not provided yet. */

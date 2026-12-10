@@ -137,12 +137,12 @@ export default function Header() {
           ))}
         </ul>
         <div className="menu-extras">
-          <Button to="https://calendly.com/proactivocommerce/discovery-call-shopify-partners">Let’s get the ball rolling</Button>
+          <Button href="https://calendly.com/proactivocommerce/discovery-call-shopify-partners">Let’s get the ball rolling</Button>
           <SocialButtons />
         </div>
       </nav>
 
-      <Button to="https://calendly.com/proactivocommerce/discovery-call-shopify-partners" className="header-cta">
+      <Button href="https://calendly.com/proactivocommerce/discovery-call-shopify-partners" className="header-cta">
         Let’s get the ball rolling
       </Button>
 

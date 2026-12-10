@@ -18,7 +18,7 @@ export const LEGAL_DETAILS = {
   formProvider: 'Supabase',
   /** Terms → "Welcome to [website URL]". Uses the domain from site.url when set. */
   websiteUrl: site.url ? site.url.replace(/^https?:\/\//, '') : 'this website',
-  email: 'shopify@proactivocommerce.com',
+  email: 'gaurav.shukla@proactivocommerce.com',
 };
 
 const D = LEGAL_DETAILS;

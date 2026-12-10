@@ -4,6 +4,7 @@ import { usePageReveal } from '../hooks/usePageReveal.js';
 import { useSeo } from '../hooks/useSeo.js';
 import Footer from '../components/Footer.jsx';
 import Button from '../components/Button.jsx';
+import SelectField from '../components/SelectField.jsx';
 import { Line, SectionLabel, SocialButtons } from '../components/Ui.jsx';
 import { validateContact as validate } from '../lib/contact-schema.js';
 
@@ -169,38 +170,18 @@ export default function Contact() {
             </div>
 
             <div className={`field field--select${shown('interest') ? ' has-error' : ''}`} data-hero-copy="">
-              <label htmlFor="field-interest">
-                Area of interest<span aria-hidden="true"> *</span>
-              </label>
-              <div className="select-wrap">
-                <select
-                  id="field-interest"
-                  name="interest"
-                  required
-                  value={values.interest}
-                  onChange={onChange}
-                  onBlur={onBlur}
-                  aria-invalid={shown('interest') ? 'true' : undefined}
-                  aria-describedby={shown('interest') ? 'field-interest-error' : undefined}
-                >
-                  <option value="" disabled>
-                    Select an area of interest
-                  </option>
-                  {interestOptions.map((o) => (
-                    <option key={o} value={o}>
-                      {o}
-                    </option>
-                  ))}
-                </select>
-                <span className="select-wrap__chevron" aria-hidden="true">
-                  ⌄
-                </span>
-              </div>
-              {shown('interest') && (
-                <p className="field__error" id="field-interest-error">
-                  {errors.interest}
-                </p>
-              )}
+              <SelectField
+                id="field-interest"
+                name="interest"
+                label="Area of interest"
+                placeholder="Select an area of interest"
+                options={interestOptions}
+                value={values.interest}
+                required
+                error={shown('interest')}
+                onChange={onChange}
+                onBlur={onBlur}
+              />
             </div>
 
             <div className={`field${shown('message') ? ' has-error' : ''}`} data-hero-copy="">
