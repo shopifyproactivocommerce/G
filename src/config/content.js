@@ -215,3 +215,18 @@ export const interestOptions = [
   'CRO & Speed optimization',
   'Not sure yet',
 ];
+
+/** Contact page · Figma "02 · Meet G". Portrait: src/assets/raw/meet-g-portrait.png → npm run images. */
+export const meetG = {
+  label: 'Meet G',
+  title: 'It started with a simple question:',
+  titleSerif: 'why do good brands lose sales to bad stores?',
+  story:
+    'I’m Gaurav, though almost everyone calls me G. After a Master’s in Computer Applications, I founded Proactivo Commerce in 2022 to answer that question for real businesses. Since then, my team has built and scaled 3,500+ Shopify stores and grown the company past US$10M in revenue. I also founded Wooshup.ai, which helps brands get recommended by AI assistants.',
+  portrait: { name: 'meet-g-portrait', alt: 'Black-and-white portrait of Gaurav Shukla', caption: 'Gaurav Shukla' },
+  facts: [
+    { key: 'Founder & CEO', value: 'Proactivo Commerce, since 2022' },
+    { key: 'Also building', value: 'Wooshup.ai' },
+    { key: 'Off the clock', value: 'Treks, new languages, and the odd debate (WWF India national winner, 2021)' },
+  ],
+};

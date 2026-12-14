@@ -18,7 +18,7 @@ const OUT = 'public/assets/images';
 
 /**
  * name    → output base name
- * crop    → optional fractional crop { top, height } (matches the Figma framing)
+ * crop    → optional fractional crop { top, height, left, width } (matches the Figma framing)
  * widths  → responsive widths to generate
  */
 const jobs = [
@@ -34,19 +34,28 @@ const jobs = [
   { src: 'logo-pupandpearl', ext: 'svg', name: 'logo-pupandpearl', widths: [198] },
   { src: 'logo-willow', ext: 'svg', name: 'logo-willow', widths: [524] },
   { src: 'logo-frogshop', ext: 'svg', name: 'logo-frogshop', widths: [247] },
+  // Contact · Meet G portrait. Figma fills a 400×500 (4:5) frame, centred, so the sides are cropped.
+  { src: 'meet-g-portrait', name: 'meet-g-portrait', crop: { left: 0.1227, width: 0.7546 }, widths: [400, 613] },
 ];
+
+// Optional: process only the named jobs, e.g. `npm run images -- meet-g-portrait`.
+const only = process.argv.slice(2);
 
 await mkdir(OUT, { recursive: true });
 
-for (const job of jobs) {
+for (const job of jobs.filter((j) => !only.length || only.includes(j.name))) {
   const input = path.join(RAW, `${job.src}.${job.ext || 'png'}`);
   const opts = job.ext === 'svg' ? { density: 600 } : {};
   const meta = await sharp(input, opts).metadata();
   let base = sharp(input, opts);
   if (job.crop) {
-    const top = Math.round(meta.height * job.crop.top);
-    const height = Math.round(meta.height * job.crop.height);
-    base = base.extract({ left: 0, top, width: meta.width, height });
+    const { top = 0, height = 1, left = 0, width = 1 } = job.crop;
+    base = base.extract({
+      left: Math.round(meta.width * left),
+      top: Math.round(meta.height * top),
+      width: Math.round(meta.width * width),
+      height: Math.round(meta.height * height),
+    });
   }
   const buf = await base.toBuffer();
   for (const w of job.widths) {

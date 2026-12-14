@@ -1,11 +1,12 @@
 import { useRef, useState } from 'react';
-import { interestOptions } from '../config/content.js';
+import { interestOptions, meetG } from '../config/content.js';
 import { usePageReveal } from '../hooks/usePageReveal.js';
 import { useSeo } from '../hooks/useSeo.js';
 import Footer from '../components/Footer.jsx';
 import Button from '../components/Button.jsx';
 import SelectField from '../components/SelectField.jsx';
-import { Line, SectionLabel, SocialButtons } from '../components/Ui.jsx';
+import { RevealImage } from '../components/Picture.jsx';
+import { GridLines, Line, SectionLabel, SocialButtons } from '../components/Ui.jsx';
 import { validateContact as validate } from '../lib/contact-schema.js';
 
 const GENERIC_ERROR = 'Sorry, your message could not be sent. Please check your connection and try again.';
@@ -252,6 +253,44 @@ export default function Contact() {
               {statusMessage && status ? statusMessage : ''}
             </p>
           </form>
+        </section>
+
+        {/* Figma "02 · Meet G" */}
+        <section className="meet-g" aria-labelledby="meet-g-title">
+          <GridLines />
+          <div className="meet-g__row">
+            <div className="meet-g__portrait">
+              <RevealImage
+                className="meet-g__photo"
+                name={meetG.portrait.name}
+                widths={[400, 613]}
+                sizes="(max-width: 800px) calc(100vw - 32px), 400px"
+                alt={meetG.portrait.alt}
+                width="613"
+                height="766"
+              />
+              <p className="meet-g__caption" data-reveal="">
+                {meetG.portrait.caption}
+              </p>
+            </div>
+            <div className="meet-g__story">
+              <SectionLabel data-reveal="">{meetG.label}</SectionLabel>
+              <h2 className="meet-g__title" id="meet-g-title" data-reveal="">
+                <span>{meetG.title}</span> <em className="serif">{meetG.titleSerif}</em>
+              </h2>
+              <p className="body-l meet-g__text" data-reveal="">
+                {meetG.story}
+              </p>
+              <dl className="meet-g__facts">
+                {meetG.facts.map((f) => (
+                  <div className="meet-g__fact" key={f.key} data-reveal="">
+                    <dt className="section-label">{f.key}</dt>
+                    <dd>{f.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
         </section>
       </main>
       <Footer title="Have something" titleSerif="in mind?" body="Tell me about your store and what you need help with." />

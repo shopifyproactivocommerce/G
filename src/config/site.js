@@ -15,7 +15,7 @@ export const site = {
    * Used for canonical URLs, Open Graph URLs and sitemap.xml.
    * Leave empty until the domain is known — those tags are then omitted.
    */
-  url: '',
+  url: 'https://www.thegauravshukla.com',
   title: 'Gaurav Shukla | Shopify Expert & SEO Specialist',
   description:
     'Gaurav Shukla, Founder & CEO of Proactivo Commerce. Shopify expert and SEO specialist who has built and scaled 3,500+ Shopify stores: migrations, builds, AI SEO & GEO, CRO and speed.',

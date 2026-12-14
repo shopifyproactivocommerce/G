@@ -26,7 +26,8 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').repl
 const abs = (p) => (site.url ? `${site.url}${p}` : p);
 
 function head(route, page) {
-  const url = site.url ? `${site.url}${route}` : null;
+  // No canonical / og:url on the 404 page (it is noindex).
+  const url = site.url && route !== '/404' ? `${site.url}${route}` : null;
   const image = abs(site.ogImage);
   const tags = [
     `<title>${esc(page.title)}</title>`,

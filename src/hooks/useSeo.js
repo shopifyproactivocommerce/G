@@ -20,7 +20,7 @@ export function useSeo(path) {
     setMeta('meta[property="og:description"]', 'content', page.description);
     setMeta('meta[name="twitter:title"]', 'content', page.title);
     setMeta('meta[name="twitter:description"]', 'content', page.description);
-    if (site.url) {
+    if (site.url && pages[path]) {
       const url = `${site.url}${path === '/' ? '/' : path}`;
       setMeta('link[rel="canonical"]', 'href', url);
       setMeta('meta[property="og:url"]', 'content', url);

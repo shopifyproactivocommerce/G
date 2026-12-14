@@ -714,3 +714,108 @@
     padding: 4px 10px;
   }
 }
+
+/* ═════════════════ CONTACT · 02 MEET G (Figma 168:10200) ═════════════════ */
+/* Top padding: Figma leaves 220px between the form and this section's content;
+   the contact section above already ends with 160px of padding. */
+.meet-g {
+  position: relative;
+  padding: 60px var(--margin) 160px;
+  background: #000;
+}
+.meet-g__row {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--track);
+  padding-left: var(--track);
+}
+.meet-g__portrait {
+  flex: 0 0 calc(var(--track) * 25 / 7); /* 400px at 1440 */
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.meet-g__photo {
+  aspect-ratio: 4 / 5;
+  border: 1px solid var(--border);
+}
+.meet-g__caption {
+  font-size: 14px;
+  line-height: 20px;
+}
+.meet-g__story {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 28px;
+}
+.meet-g__title {
+  display: flex;
+  flex-direction: column;
+  max-width: 720px;
+  font-size: clamp(30px, 2.78vw, 40px);
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+.meet-g__title .serif {
+  font-size: 1.3em; /* 52px at 1440 */
+  line-height: 1.1;
+}
+.meet-g__text {
+  max-width: 580px;
+  color: var(--muted);
+}
+.meet-g__facts {
+  width: 100%;
+  max-width: 580px;
+  border-bottom: 1px solid var(--border);
+}
+.meet-g__fact {
+  display: flex;
+  align-items: flex-start;
+  padding: 14px 0;
+  border-top: 1px solid var(--border);
+}
+.meet-g__fact dt {
+  flex: 0 0 168px;
+  padding-right: 16px;
+}
+.meet-g__fact dd {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+/* Keep clear of the fixed social rail, like the other sections at this width. */
+@media (min-width: 801px) and (max-width: 1150px) {
+  .meet-g__row {
+    padding-left: var(--rail-clear);
+  }
+}
+@media (max-width: 800px) {
+  .meet-g {
+    padding: 24px var(--margin) 96px;
+  }
+  .meet-g__row {
+    flex-direction: column;
+    gap: 48px;
+    padding-left: 0;
+  }
+  .meet-g__portrait {
+    flex: none;
+    width: 100%;
+    max-width: 400px;
+  }
+  .meet-g__story {
+    gap: 24px;
+  }
+  .meet-g__fact dt {
+    flex-basis: 120px;
+  }
+}
