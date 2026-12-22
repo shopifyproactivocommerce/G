@@ -70,6 +70,18 @@ export const testimonials = [
     featured: true,
     placeholder: true,
   },
+  {
+    id: 'client-4',
+    name: 'Kenyatta',
+    brand: 'Life Little Beauties',
+    quote: 'No idea how much this meant. I saw the authenticity and transparency.',
+    cover: `${DIR}/client-4-cover.webp`,
+    coverAlt: '',
+    video: `${DIR}/client-4-video.mp4`,
+    embed: '',
+    featured: true,
+    placeholder: true,
+  },
 ];
 
 export const featuredTestimonials = testimonials.filter((t) => t.featured);
